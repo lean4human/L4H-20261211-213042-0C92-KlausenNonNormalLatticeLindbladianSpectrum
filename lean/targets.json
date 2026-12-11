@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-213042-0C92-KlausenNonNormalLatticeLindbladianSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real coupling $G>0$, let $\\mathcal L$ be the full Lindblad generator and $T$ its no-jump part for the model specified below. Both act on the complex Hilbert–Schmidt space $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ of a single particle on the infinite line. Prove that their complex spectra satisfy\n$$\n\\sigma(\\mathcal L)=\\sigma(T)=\\operatorname{conv}_{\\mathbb R}\\{-8G,-4i,0,4i\\}.\n$$\nThe convex hull is taken in the complex plane as a real vector space.",
+          "title": "Klausen’s spectrum conjecture for a lattice Lindbladian with non-normal jumps",
+          "value": "Settling the conjecture would determine the complete infinite-volume spectrum for this non-normal dissipator and decide whether quantum jumps introduce spectral points outside the explicit quadrilateral."
+        },
+        "zh": {
+          "statement": "对每个实耦合常数 $G>0$，设 $\\mathcal L$ 是下述模型的完整 Lindblad 生成元，$T$ 是其中的无跳跃部分。二者都作用在无限整数格上单粒子的复 Hilbert–Schmidt 算子空间 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$。证明其复谱满足\n$$\n\\sigma(\\mathcal L)=\\sigma(T)=\\operatorname{conv}_{\\mathbb R}\\{-8G,-4i,0,4i\\}.\n$$\n凸包在视为实向量空间的复平面中取。",
+          "title": "Klausen 的含非正规跳跃算子的格点 Lindblad 生成元谱猜想",
+          "value": "解决这一猜想将确定该非正规耗散模型的完整无限体积谱，并判定量子跳跃是否会在已知的四边形之外增加谱点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik Ravn Klausen"
+        ],
+        "locator": "Section Five, subsection Two, Conjecture Five dot Five, page eleven. The jump operators and the comparison spectrum are specified on page ten.",
+        "path": "README.md",
+        "prior_credit": "Frederik Ravn Klausen states the conjecture in the third arXiv version. His Proposition Five dot Four computes the no-jump spectrum, and his Corollary Three dot Three proves that it is contained in the full spectrum.",
+        "revision": "24e1dbaab4ef29d8d3a9b3a2f6f45a7a2b9a8ec1",
+        "sha256": "ae62853523ff64fe9d9497e1584d70dc2de1d767c5ef1e15111fc7527a243979"
+      },
+      "state": "preparing",
+      "target_digest": "e500789233b4061b84227a6fb218366635488bdf2e4a3e4a71baa2a2d69ec6e5"
+    }
+  }
 }
