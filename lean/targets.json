@@ -24,6 +24,30 @@
           "value": "解决这一猜想将确定该非正规耗散模型的完整无限体积谱，并判定量子跳跃是否会在已知的四边形之外增加谱点。"
         }
       },
+      "review": {
+        "boundary_cases": "Each positive coupling is covered. Both center contributions appear on the diagonal, one on either neighboring diagonal, and zero gain elsewhere. The hull includes zero and its boundary.",
+        "correspondence": {
+          "conclusion": "The two complex spectra are equal and their common value is the real convex hull of the four given complex points.",
+          "correspondence": "The square-summable kernel model is isometric to the original Hilbert–Schmidt model. All coordinates determine each bounded map uniquely, and isometric conjugation preserves the complex spectrum.",
+          "definitions": "The nearest-neighbor Hamiltonian and the jumps of separation one and phase zero give the shift, loss and two-site gain entries after matrix-unit vectorization. Equations one and ten fix the gain order.",
+          "hypotheses": "The coupling ranges over all positive real numbers. The complex Hilbert–Schmidt space is that of a single particle on the infinite integer lattice.",
+          "reviewer": "site-review-8-_U1wwg2l6tR_-WnmPZd-KRfVKViEzTo_WlxHFiCss",
+          "scope": "The target covers the complete original conjecture with the fixed separation and phase. Klausen’s Proposition Five dot Four and Corollary Three dot Three supply the no-jump spectrum and inclusion in the full spectrum.",
+          "source_statement": "Frederik Ravn Klausen, Section Five subsection Two, Conjecture Five dot Five on page eleven of the third arXiv version, asserts that both complex spectra equal the specified real convex hull."
+        },
+        "dependencies": "The source uses the generator in equation one, vectorization in equations nine through eleven, the Hamiltonian in equation twenty-two and the jumps in equation thirty. The target uses Mathlib square-summable spaces, continuous linear maps, spectra and convex hulls.",
+        "domains": "The coupling and convex coefficients are real, lattice sites and centers are integers, and both bounded endomorphisms and their spectra are over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "c541b9f3a0d216d1963262539e207cdb5416eb4ecac275e64200673700f28db8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7788e7b278abc55ae0e3559198dff4bada93c1cb0ecf404bd7cc049cdbdbbc92"
+        },
+        "nonvacuity": "The shift action and bounded-overlap local jumps define bounded complex-linear realizations, fixed by all coordinate equations. Coupling one and a matrix unit give admissible inputs.",
+        "preparer": "site-publication-24e1dbaab4ef29d8d3a9b3a2f6f45a7a2b9a8ec1",
+        "reviewer": "site-review-8-_U1wwg2l6tR_-WnmPZd-KRfVKViEzTo_WlxHFiCss",
+        "source_sha256": "ae62853523ff64fe9d9497e1584d70dc2de1d767c5ef1e15111fc7527a243979",
+        "target_digest": "e500789233b4061b84227a6fb218366635488bdf2e4a3e4a71baa2a2d69ec6e5"
+      },
       "source": {
         "authors": [
           "Frederik Ravn Klausen"
@@ -34,7 +58,7 @@
         "revision": "24e1dbaab4ef29d8d3a9b3a2f6f45a7a2b9a8ec1",
         "sha256": "ae62853523ff64fe9d9497e1584d70dc2de1d767c5ef1e15111fc7527a243979"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e500789233b4061b84227a6fb218366635488bdf2e4a3e4a71baa2a2d69ec6e5"
     }
   }
