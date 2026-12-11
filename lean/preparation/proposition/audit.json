@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive range contains arbitrarily small couplings. The infinite lattice has no endpoints.",
+      "clause": "coupling-and-space",
+      "conclusion": "Each allowed coupling has the two bounded complex-linear endomorphisms with the coordinate actions and spectra specified below.",
+      "definitions": "Matrix-unit vectorization identifies the complex Hilbert–Schmidt space on the infinite integer line isometrically with square-summable complex kernels on pairs of integers.",
+      "dependencies": "Section One defines the domain and coupling. Section Three identifies it with the kernel space via the isometric map on matrix units.",
+      "hypotheses": "The Hamiltonian and jumps are fixed as in the manuscript for every such coupling.",
+      "nonvacuity": "Coupling one and the kernel supported at the origin pair with unit entry are legitimate inputs.",
+      "quantifiers": "The universal binder and strict inequality cover each positive real coupling.",
+      "scope_and_credit": "Klausen specifies this domain and the positive coupling. The same comparison is made in isometric coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both shifts are available on the diagonal and away from it. The anticommutator contributes two equal identity terms to the diagonal coefficient.",
+      "clause": "no-jump-action",
+      "conclusion": "The commutator is the imaginary unit times the first-index neighbor sum minus the second-index neighbor sum. The loss gives the coupling times the sum of both neighbor terms minus four times the original entry.",
+      "definitions": "The Hamiltonian is the negative sum of the shift and its adjoint. The sum of adjoint products is four times the identity minus twice the sum of the two shifts.",
+      "dependencies": "The effective Hamiltonian on page two gives the commutator and loss, equation twenty-two gives the shifts, and page ten gives the adjoint-product sum.",
+      "hypotheses": "The jump operators in the loss term have separation one and phase zero. Vectorization uses the orthonormal position basis.",
+      "nonvacuity": "The four coordinate shifts preserve square summability. Their finite linear combination together with the loss defines a bounded map.",
+      "quantifiers": "The coordinate rule applies to every integer pair, every Hilbert–Schmidt input and every positive coupling.",
+      "scope_and_credit": "Klausen specifies the effective evolution and the model. The coordinate expression follows by multiplying on the left and right by the prescribed shifts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the diagonal both centers contribute. Either immediate neighboring diagonal receives one term. Outputs farther away receive zero gain.",
+      "clause": "two-site-jump-action",
+      "conclusion": "The two tests add the individual center weights exactly when the second coordinate lies in that center’s two-site support.",
+      "definitions": "The two-site sum ket and difference bra yield a four-entry signed input weight and the two-by-two output block.",
+      "dependencies": "Equation thirty defines the jump. Equations one and ten give the order, also seen with the real vectors in equation eleven. Equation two and its following definition of the gain print the factors in reverse order.",
+      "hypotheses": "The phase is zero and the separation is one. Equations one and ten use the jump followed on the right by its adjoint.",
+      "nonvacuity": "The kernel with unit entry at the origin pair gives weight one at center zero. The gain acts nontrivially.",
+      "quantifiers": "There is one jump for each integer center. At any output pair, only centers at the first site or one step to its left can contribute.",
+      "scope_and_credit": "Klausen states this case of the non-normal jump family. The site formula implements the gain order used in the generator definition and its vectorization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each output entry receives contributions from at most two jump centers. Every input coordinate occurs in only a bounded number of jump weights.",
+      "clause": "bounded-realizations",
+      "conclusion": "The full map has the same shift and loss as the no-jump map plus the coupling times the jump gain. The two coordinate laws force their realizations.",
+      "definitions": "The maps are bounded complex-linear endomorphisms of the square-summable kernel space. Equality of all coordinates determines each output.",
+      "dependencies": "The local support estimates and Proposition One dot One justify using bounded operators in this finite-range translation-invariant model.",
+      "hypotheses": "The adjoint-product sum is taken in the strong operator topology. The jump gain series converges in Hilbert–Schmidt norm.",
+      "nonvacuity": "The shift combination is bounded and the local jump supports have bounded overlap, giving a bounded gain and norm convergence of its series. The adjoint-product partial sums are uniformly bounded and converge strongly on the basis span.",
+      "quantifiers": "For each positive coupling, the two existential maps must act as specified for all Hilbert–Schmidt inputs and integer coordinate pairs.",
+      "scope_and_credit": "The bounded realizations express the two source operators in kernel coordinates. Their uniqueness ensures that the claimed spectra belong to those operators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All complex spectral points are covered, including zero and the boundary of the stated quadrilateral. The numerical finite-volume plots give evidence for the infinite-volume assertion.",
+      "clause": "full-spectrum-equality",
+      "conclusion": "The equality requires both inclusions. The direction that remains in the source is inclusion of the full spectrum in the no-jump spectrum.",
+      "definitions": "Both spectra use the complex algebra of bounded complex-linear endomorphisms of the same infinite-dimensional Hilbert space.",
+      "dependencies": "Corollary Three dot Three gives the known inclusion. Corollary Three dot Four and equation twenty-three characterize possible added points by the rank-one fiber resolvent.",
+      "hypotheses": "The full operator includes the nearest-neighbor gain at separation one and phase zero. Both operators use the same Hamiltonian and loss.",
+      "nonvacuity": "The coordinate equations fix both bounded maps for every allowed coupling. This spectral comparison concerns the uniquely determined operators.",
+      "quantifiers": "The first spectral equality is asserted for every positive real coupling, for the two maps fixed by the coordinate equations.",
+      "scope_and_credit": "Klausen states the full equality in Conjecture Five dot Five after discussing numerical evidence. The known inclusion is credited to his separate corollary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary and all four generating points are included. Positivity keeps the left real vertex distinct from zero.",
+      "clause": "explicit-no-jump-spectrum",
+      "conclusion": "The last conjunct identifies the no-jump spectrum with the real convex hull. Together the two conjuncts give the entire chain of spectral equalities.",
+      "definitions": "The real convex hull has generating points minus eight times the coupling, minus four times the imaginary unit, zero and plus four times the imaginary unit.",
+      "dependencies": "Proposition Five dot Four takes the union of the Laurent fiber spectra and then specializes to zero phase on page ten.",
+      "hypotheses": "The same positive coupling and the fixed Hamiltonian and loss determine the operator on the left of the equality.",
+      "nonvacuity": "The hull is nonempty and Proposition Five dot Four identifies it with the actual no-jump spectrum in this model.",
+      "quantifiers": "For each positive real coupling the no-jump spectrum is specified as an entire set of complex numbers.",
+      "scope_and_credit": "Klausen proves the explicit no-jump spectrum in Proposition Five dot Four and includes it in the spectral claim of Conjecture Five dot Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7788e7b278abc55ae0e3559198dff4bada93c1cb0ecf404bd7cc049cdbdbbc92",
+  "repository": "lean4human/L4H-20261211-213042-0C92-KlausenNonNormalLatticeLindbladianSpectrum",
+  "reviewer_operation": "site-review-8-_U1wwg2l6tR_-WnmPZd-KRfVKViEzTo_WlxHFiCss",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the strictly positive real coupling and the infinite-line Hilbert–Schmidt domain of Section One, the nearest-neighbor Hamiltonian of equation twenty-two and the jump specialization in equation thirty and Conjecture Five dot Five. Equation one and its vectorization in equation ten give the gain order. The effective Hamiltonian gives the commutator and loss. The target requires both bounded coordinate realizations with every entry fixed and both spectral equalities with all four hull generators. Proposition Five dot Four computes the no-jump spectrum, and Corollary Three dot Three gives containment in the full spectrum. The reverse containment is the remaining claim.",
+  "source_digest": "ae62853523ff64fe9d9497e1584d70dc2de1d767c5ef1e15111fc7527a243979",
+  "target_id": "proposition"
+}

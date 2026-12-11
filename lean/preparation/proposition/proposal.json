@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real coupling $G>0$, let $\\mathcal L$ be the full Lindblad generator and $T$ its no-jump part for the model specified below. Both act on the complex Hilbert–Schmidt space $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ of a single particle on the infinite line. Prove that their complex spectra satisfy",
+      "id": "coupling-and-space",
+      "lean_fragment": "  ∀ (G : ℝ), 0 < G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A&=\\sum_{k\\in\\mathbb Z}L_k^*L_k=4I-2(S+S^*),\\\\\nT(\\rho)&=-i(H\\rho-\\rho H)-\\tfrac G2(A\\rho+\\rho A),\\\\",
+      "id": "no-jump-action",
+      "lean_fragment": "    let noJumpEntry (ρ : ℤ × ℤ → ℂ) (x y : ℤ) : ℂ :=\n      let left := ρ (x - 1, y) + ρ (x + 1, y)\n      let right := ρ (x, y - 1) + ρ (x, y + 1)\n      Complex.I * (left - right) + (G : ℂ) * (left + right - 4 * ρ (x, y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(\\delta_k)_{k\\in\\mathbb Z}$ be the position basis, with $S\\delta_k=\\delta_{k+1}$. Use the Hamiltonian $H=-\\widetilde{\\Delta}=-(S+S^*)$ and the jump operators\n$$\nL_k=(|\\delta_k\\rangle+|\\delta_{k+1}\\rangle)(\\langle\\delta_k|-\\langle\\delta_{k+1}|),\\qquad k\\in\\mathbb Z.\n$$\nThese are the jump operators at separation one and phase zero. With $I$ the identity on $\\ell^2(\\mathbb Z)$ and $\\rho\\in\\mathrm{HS}(\\ell^2(\\mathbb Z))$, set",
+      "id": "two-site-jump-action",
+      "lean_fragment": "    let jumpWeight (ρ : ℤ × ℤ → ℂ) (k : ℤ) : ℂ :=\n      ρ (k, k) - ρ (k, k + 1) - ρ (k + 1, k) + ρ (k + 1, k + 1)\n    let jumpEntry (ρ : ℤ × ℤ → ℂ) (x y : ℤ) : ℂ :=\n      (if y = x ∨ y = x + 1 then jumpWeight ρ x else 0) +\n        (if y = x - 1 ∨ y = x then jumpWeight ρ (x - 1) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\ast$ denotes the adjoint. The series defining $A$ converges in the strong operator topology, and the jump series converges in Hilbert–Schmidt norm. The two spectra are taken in the algebra of bounded complex-linear operators on the stated Hilbert–Schmidt space.",
+      "id": "bounded-realizations",
+      "lean_fragment": "    ∃ full noJump : lp (fun _ : ℤ × ℤ => ℂ) 2 →L[ℂ] lp (fun _ : ℤ × ℤ => ℂ) 2,\n      (∀ ρ (x y : ℤ), noJump ρ (x, y) = noJumpEntry ρ x y) ∧\n      (∀ ρ (x y : ℤ), full ρ (x, y) = noJumpEntry ρ x y + (G : ℂ) * jumpEntry ρ x y) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma(\\mathcal L)=\\sigma(T)=\\operatorname{conv}_{\\mathbb R}\\{-8G,-4i,0,4i\\}.",
+      "id": "full-spectrum-equality",
+      "lean_fragment": "      spectrum ℂ full = spectrum ℂ noJump ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma(\\mathcal L)=\\sigma(T)=\\operatorname{conv}_{\\mathbb R}\\{-8G,-4i,0,4i\\}.\n$$\nThe convex hull is taken in the complex plane as a real vector space.",
+      "id": "explicit-no-jump-spectrum",
+      "lean_fragment": "      spectrum ℂ noJump = convexHull ℝ ({-8 * (G : ℂ), -4 * Complex.I, 0, 4 * Complex.I} : Set ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-24e1dbaab4ef29d8d3a9b3a2f6f45a7a2b9a8ec1",
+  "reading": {
+    "en": {
+      "contribution": "The target uses square-summable complex matrix kernels to specify both bounded evolutions by their coordinate actions. It states the equality of the two spectra and their proposed common value.",
+      "credit": "Frederik Ravn Klausen stated the conjecture in the third version of his paper. His Proposition Five dot Four computes the no-jump spectrum, and his Corollary Three dot Three proves that the full spectrum contains it. The finite-volume calculations give evidence for the remaining inclusion.",
+      "motivation": "The no-jump spectrum of this infinite lattice model is an explicit quadrilateral. The conjecture asks whether the quantum jumps introduce points outside it at any positive coupling.",
+      "statement": "For every real coupling $G>0$, let $\\mathcal L$ be the full Lindblad generator and $T$ its no-jump part for the model specified below. Both act on the complex Hilbert–Schmidt space $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ of a single particle on the infinite line. Prove that their complex spectra satisfy\n$$\n\\sigma(\\mathcal L)=\\sigma(T)=\\operatorname{conv}_{\\mathbb R}\\{-8G,-4i,0,4i\\}.\n$$\nThe convex hull is taken in the complex plane as a real vector space.",
+      "title": "Klausen’s spectrum conjecture for a lattice Lindbladian with non-normal jumps"
+    },
+    "zh": {
+      "contribution": "形式化陈述用平方可和的复矩阵核，通过逐坐标作用指定两种演化的有界实现，要求它们的谱相等并给出所主张的共同谱。",
+      "credit": "Frederik Ravn Klausen 在论文第三版提出此猜想。他的命题五点四算出无跳跃谱，推论三点三证明完整谱包含无跳跃谱。文中的有限体积数值结果为余下的包含方向提供证据。",
+      "motivation": "这个无限格点模型的无跳跃谱是一个显式四边形。猜想问，在任意正耦合下，量子跳跃是否会在四边形之外产生谱点。",
+      "statement": "对每个实耦合常数 $G>0$，设 $\\mathcal L$ 是下述模型的完整 Lindblad 生成元，$T$ 是其中的无跳跃部分。二者都作用在无限整数格上单粒子的复 Hilbert–Schmidt 算子空间 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$。证明其复谱满足\n$$\n\\sigma(\\mathcal L)=\\sigma(T)=\\operatorname{conv}_{\\mathbb R}\\{-8G,-4i,0,4i\\}.\n$$\n凸包在视为实向量空间的复平面中取。",
+      "title": "Klausen 的含非正规跳跃算子的格点 Lindblad 生成元谱猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213042-0C92-KlausenNonNormalLatticeLindbladianSpectrum",
+  "review_scope": {
+    "boundary_cases": "Each positive coupling is covered. Both center contributions appear on the diagonal, one on either neighboring diagonal, and zero gain elsewhere. The hull includes zero and its boundary.",
+    "correspondence": {
+      "conclusion": "The two complex spectra are equal and their common value is the real convex hull of the four given complex points.",
+      "correspondence": "The square-summable kernel model is isometric to the original Hilbert–Schmidt model. All coordinates determine each bounded map uniquely, and isometric conjugation preserves the complex spectrum.",
+      "definitions": "The nearest-neighbor Hamiltonian and the jumps of separation one and phase zero give the shift, loss and two-site gain entries after matrix-unit vectorization. Equations one and ten fix the gain order.",
+      "hypotheses": "The coupling ranges over all positive real numbers. The complex Hilbert–Schmidt space is that of a single particle on the infinite integer lattice.",
+      "reviewer": "site-review-8-_U1wwg2l6tR_-WnmPZd-KRfVKViEzTo_WlxHFiCss",
+      "scope": "The target covers the complete original conjecture with the fixed separation and phase. Klausen’s Proposition Five dot Four and Corollary Three dot Three supply the no-jump spectrum and inclusion in the full spectrum.",
+      "source_statement": "Frederik Ravn Klausen, Section Five subsection Two, Conjecture Five dot Five on page eleven of the third arXiv version, asserts that both complex spectra equal the specified real convex hull."
+    },
+    "dependencies": "The source uses the generator in equation one, vectorization in equations nine through eleven, the Hamiltonian in equation twenty-two and the jumps in equation thirty. The target uses Mathlib square-summable spaces, continuous linear maps, spectra and convex hulls.",
+    "domains": "The coupling and convex coefficients are real, lattice sites and centers are integers, and both bounded endomorphisms and their spectra are over the complex numbers.",
+    "nonvacuity": "The shift action and bounded-overlap local jumps define bounded complex-linear realizations, fixed by all coordinate equations. Coupling one and a matrix unit give admissible inputs.",
+    "preparer": "site-publication-24e1dbaab4ef29d8d3a9b3a2f6f45a7a2b9a8ec1",
+    "reviewer": "site-review-8-_U1wwg2l6tR_-WnmPZd-KRfVKViEzTo_WlxHFiCss",
+    "source_sha256": "ae62853523ff64fe9d9497e1584d70dc2de1d767c5ef1e15111fc7527a243979",
+    "target_digest": "e500789233b4061b84227a6fb218366635488bdf2e4a3e4a71baa2a2d69ec6e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik Ravn Klausen"
+    ],
+    "locator": "Section Five, subsection Two, Conjecture Five dot Five, page eleven. The jump operators and the comparison spectrum are specified on page ten.",
+    "path": "README.md",
+    "prior_credit": "Frederik Ravn Klausen states the conjecture in the third arXiv version. His Proposition Five dot Four computes the no-jump spectrum, and his Corollary Three dot Three proves that it is contained in the full spectrum.",
+    "revision": "24e1dbaab4ef29d8d3a9b3a2f6f45a7a2b9a8ec1",
+    "sha256": "ae62853523ff64fe9d9497e1584d70dc2de1d767c5ef1e15111fc7527a243979"
+  },
+  "source_digest": "ae62853523ff64fe9d9497e1584d70dc2de1d767c5ef1e15111fc7527a243979",
+  "sources": {
+    "README.md": {
+      "sha256": "ae62853523ff64fe9d9497e1584d70dc2de1d767c5ef1e15111fc7527a243979"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ENNReal\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : ℝ), 0 < G →\n    let noJumpEntry (ρ : ℤ × ℤ → ℂ) (x y : ℤ) : ℂ :=\n      let left := ρ (x - 1, y) + ρ (x + 1, y)\n      let right := ρ (x, y - 1) + ρ (x, y + 1)\n      Complex.I * (left - right) + (G : ℂ) * (left + right - 4 * ρ (x, y))\n    let jumpWeight (ρ : ℤ × ℤ → ℂ) (k : ℤ) : ℂ :=\n      ρ (k, k) - ρ (k, k + 1) - ρ (k + 1, k) + ρ (k + 1, k + 1)\n    let jumpEntry (ρ : ℤ × ℤ → ℂ) (x y : ℤ) : ℂ :=\n      (if y = x ∨ y = x + 1 then jumpWeight ρ x else 0) +\n        (if y = x - 1 ∨ y = x then jumpWeight ρ (x - 1) else 0)\n    ∃ full noJump : lp (fun _ : ℤ × ℤ => ℂ) 2 →L[ℂ] lp (fun _ : ℤ × ℤ => ℂ) 2,\n      (∀ ρ (x y : ℤ), noJump ρ (x, y) = noJumpEntry ρ x y) ∧\n      (∀ ρ (x y : ℤ), full ρ (x, y) = noJumpEntry ρ x y + (G : ℂ) * jumpEntry ρ x y) ∧\n      spectrum ℂ full = spectrum ℂ noJump ∧\n      spectrum ℂ noJump = convexHull ℝ ({-8 * (G : ℂ), -4 * Complex.I, 0, 4 * Complex.I} : Set ℂ)\n",
+    "state": "preparing",
+    "target_digest": "e500789233b4061b84227a6fb218366635488bdf2e4a3e4a71baa2a2d69ec6e5"
+  },
+  "target_id": "proposition"
+}
